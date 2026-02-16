@@ -19,9 +19,15 @@ function render(array, list) {
 
   array.forEach((el) => {
     list.innerHTML += `
-        <li class="movies__item">
-            <img src=${el?.primaryImage?.url} alt="" class="movies__img">
-        </li>
+    <li class="movies__item">
+<a href="./movieDetail.html?id=${el.id}" class="movie-card__link">
+           <img
+                src="${el?.primaryImage?.url}"
+                alt=""
+                class="movies__img"
+            />
+        </a>
+    </li>
         `;
   });
 }

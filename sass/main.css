@@ -318,6 +318,8 @@ body {
   overflow-x: hidden;
   font-family: sans-serif;
   background: #010101;
+  text-decoration: none;
+  list-style: none;
 }
 
 img {
@@ -335,12 +337,13 @@ img {
   justify-content: space-between;
   color: #fff;
   padding: 30px 0;
+  position: relative;
 }
 
 .header__nav {
   display: flex;
   align-items: center;
-  margin-left: 50px;
+  margin-left: 30px;
 }
 
 .header__left {
@@ -374,9 +377,55 @@ img {
   color: #FFFFFF;
 }
 
+.header__burger {
+  display: none;
+  border: none;
+  background-color: transparent;
+}
+
+.header-burger__link {
+  padding-left: 10px;
+}
+
+.header__burger_slice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__burger_slice-top span {
+  color: #fff;
+}
+
+.header__burger_slice {
+  display: none;
+}
+
+.header__burger_slice--active {
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  width: 100vw;
+  display: block;
+  position: fixed;
+  top: 27px;
+  left: 20px;
+}
+
+@media (max-width: 1024px) {
+  .header__nav {
+    display: none;
+  }
+  .header__right {
+    display: none;
+  }
+  .header__burger {
+    display: block;
+  }
+}
 .hero {
   height: 100vh;
   width: 100%;
+  /* Kompyuter uchun fon */
   background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("../../assets/images/hero-bg-image.png") no-repeat center/cover;
   display: flex;
   align-items: center;
@@ -385,7 +434,19 @@ img {
 
 .hero__inner {
   max-width: 600px;
-  padding-left: 70px;
+  padding: 0 70px;
+}
+
+.hero__title {
+  color: #FFFFFF;
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 60px;
+}
+
+.hero__title-span {
+  font-weight: 700;
 }
 
 .hero__btn {
@@ -397,38 +458,106 @@ img {
   font-weight: bold;
   font-size: 24px;
   cursor: pointer;
+  transition: 0.3s;
 }
 
-.hero__title {
-  color: #FFFFFF;
-  font-weight: 300;
-  font-size: 48px;
-  line-height: 1.2;
-  margin-bottom: 60px;
-}
-.hero__title span {
-  font-weight: 700;
+.hero__img {
+  display: none;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    background-image: none;
+    height: auto;
+    padding-top: 20px;
+  }
+  .hero__inner {
+    max-width: 100%;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero__img {
+    display: block;
+    width: 100%;
+    margin-bottom: 30px;
+  }
+  .hero-mobile-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  .hero__title {
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+  .hero__btn {
+    font-size: 20px;
+    width: 100%;
+  }
+}
 .movies__inner {
   margin-bottom: 80px;
 }
 
 .movies__list {
   display: grid;
-  row-gap: 50px;
-  -moz-column-gap: 30px;
-       column-gap: 30px;
-  justify-content: space-between;
-  grid-template-columns: repeat(6, 1fr);
+  gap: 30px 20px;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 768px) {
+  .movies__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .movies__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1400px) {
+  .movies__list {
+    grid-template-columns: repeat(6, 1fr);
+  }
 }
 
 .movies__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/3;
+  -o-object-fit: cover;
+     object-fit: cover;
   border-radius: 4px;
-  width: 231px;
-  height: 347.82px;
+  display: block;
 }
 
+.movie-detail-hero {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.movie-detail-text {
+  color: #FFFFFF;
+  font-weight: 300;
+  font-size: 24px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 764px) {
+  .hero__title {
+    font-size: 36px;
+  }
+  .movie-detail-text {
+    font-size: 13px;
+  }
+}
 .footer {
   background: #191919;
   padding: 70px 0;
@@ -520,6 +649,17 @@ img {
   padding: 10px 10px 10px 0;
 }
 
+@media (max-width: 1100px) {
+  .footer__inner {
+    flex-direction: column;
+    gap: 50px 0;
+  }
+}
+@media (max-width: 768px) {
+  .footer__right {
+    grid-template-columns: 1fr;
+  }
+}
 .container {
   max-width: 1800px;
   padding-left: 20px;
