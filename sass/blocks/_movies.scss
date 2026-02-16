@@ -1,0 +1,17 @@
+.movies__inner {
+    margin-bottom: 80px;
+}
+
+.movies__list {
+    display: grid;
+    row-gap: 50px;
+    column-gap: 30px;
+    justify-content: space-between;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.movies__img {
+    border-radius: 4px;
+    width: 231px;
+    height: 347.82px;
+}
